@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF #3 — Planificador de Limpieza Semanal · Donna e Mobili</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Epilogue:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #1a1a1a; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    #root { width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+const { useState } = React;
+
+const TEAL = "#1C5F5A";
+const GOLD = "#C9A07A";
+const CREAM = "#FAF7F2";
+const TORTORA = "#A89B8C";
+const TEAL_DARK = "#163f3c";
+const WARM_WHITE = "#F5F0E8";
+const PAOLA_PHOTO = "data:image/jpeg;base64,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";
+
+const pages = [
+  "COVER",
+  "QUERIDA LECTORA",
+  "INTRODUCCIÓN",
+  "8 PROBLEMAS",
+  "PROBLEMA 1",
+  "PROBLEMA 2",
+  "PROBLEMA 3",
+  "PROBLEMA 4",
+  "MOTIVACIONAL",
+  "PLAN 8 DÍAS",
+  "CHECKLIST",
+  "CONTRA",
+];
+
+// Paper texture
+const PaperTexture = ({ opacity = 0.03 }) => (
+  <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
+    <defs>
+      <filter id="paper">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+    </defs>
+    <rect width="100%" height="100%" filter="url(#paper)" opacity={opacity} />
+  </svg>
+);
+
+// Italian arch
+const Arch = ({ x, y, width, height, fill, opacity = 1 }) => (
+  <g transform={`translate(${x},${y})`} opacity={opacity}>
+    <rect x="0" y={height * 0.35} width={width} height={height * 0.65} fill={fill} />
+    <ellipse cx={width / 2} cy={height * 0.35} rx={width / 2} ry={height * 0.35} fill={fill} />
+  </g>
+);
+
+// ★ THE CHAIR-8 LOGO
+const ChairLogo = ({ size = 60, color = TEAL, shadowOpacity = 0.08, style = {} }) => (
+  <svg width={size} height={size * 1.35} viewBox="0 0 100 135" style={style}>
+    <ellipse cx="50" cy="128" rx="22" ry="4" fill={color} opacity={shadowOpacity} />
+    <ellipse cx="50" cy="28" rx="18" ry="19" fill="none" stroke={color} strokeWidth="4.5" />
+    <ellipse cx="50" cy="62" rx="22" ry="20" fill="none" stroke={color} strokeWidth="4.5" />
+    <line x1="32" y1="75" x2="28" y2="125" stroke={color} strokeWidth="4" strokeLinecap="round" />
+    <line x1="68" y1="75" x2="72" y2="125" stroke={color} strokeWidth="4" strokeLinecap="round" />
+    <line x1="40" y1="78" x2="38" y2="122" stroke={color} strokeWidth="3.5" strokeLinecap="round" opacity="0.6" />
+    <line x1="60" y1="78" x2="62" y2="122" stroke={color} strokeWidth="3.5" strokeLinecap="round" opacity="0.6" />
+  </svg>
+);
+
+// Tiny chair for watermarks
+const ChairWatermark = ({ size = 30, color = TEAL, opacity = 0.04, style = {} }) => (
+  <div style={{ opacity, ...style }}>
+    <ChairLogo size={size} color={color} shadowOpacity={0} />
+  </div>
+);
+
+
+// ═══════════════════════════════════════
+// COVER
+// ═══════════════════════════════════════
+function CoverPage() {
+  return (
+    <div style={{ width: "100%", height: "100%", position: "relative", overflow: "hidden", background: TEAL_DARK }}>
+      <PaperTexture opacity={0.025} />
+
+      <div style={{
+        position: "absolute", inset: 0,
+        background: "radial-gradient(ellipse at 70% 75%, rgba(196,116,90,0.1) 0%, transparent 50%), radial-gradient(ellipse at 30% 20%, rgba(28,95,90,0.4) 0%, transparent 60%)",
+      }} />
+
+      {/* Decorative arch right */}
+      <svg style={{ position: "absolute", bottom: 0, right: 20, width: 140, height: 280, opacity: 0.05 }} viewBox="0 0 140 280">
+        <Arch x={0} y={0} width={140} height={280} fill={CREAM} />
+      </svg>
+
+      {/* Top — provenance */}
+      <div style={{ position: "absolute", top: 28, width: "100%", textAlign: "center" }}>
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 7, letterSpacing: 5, color: "rgba(201,160,122,0.5)", textTransform: "uppercase",
+        }}>
+          Donna e Mobili · Bergamo, Italia
+        </div>
+      </div>
+
+      {/* Gold hairline */}
+      <div style={{ position: "absolute", top: 48, left: "50%", transform: "translateX(-50%)", width: 40, height: 0.8, background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)` }} />
+
+      {/* Series */}
+      <div style={{ position: "absolute", top: 60, width: "100%", textAlign: "center" }}>
+        <div style={{
+          fontFamily: "'Epilogue', sans-serif", fontSize: 8, letterSpacing: 4,
+          color: GOLD, textTransform: "uppercase",
+        }}>
+          Serie 8×8×8 · Guía N.° 3
+        </div>
+      </div>
+
+      {/* Main title */}
+      <div style={{ position: "absolute", top: "19%", width: "100%", textAlign: "center", padding: "0 20px" }}>
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 14, fontWeight: 300, letterSpacing: 6, color: "rgba(250,247,242,0.4)",
+          textTransform: "uppercase", marginBottom: 12,
+        }}>
+          Planificador de
+        </div>
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 46, fontWeight: 600, color: CREAM, lineHeight: 0.95, letterSpacing: -1,
+        }}>
+          Limpieza
+        </div>
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 46, fontWeight: 600, color: GOLD, lineHeight: 0.95, letterSpacing: -1, fontStyle: "italic",
+        }}>
+          Semanal
+        </div>
+
+        {/* Diamond divider */}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, margin: "20px 0 14px" }}>
+          <div style={{ width: 40, height: 0.6, background: `linear-gradient(90deg, transparent, ${GOLD})` }} />
+          <div style={{ width: 4, height: 4, background: GOLD, transform: "rotate(45deg)" }} />
+          <div style={{ width: 40, height: 0.6, background: `linear-gradient(90deg, ${GOLD}, transparent)` }} />
+        </div>
+
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 12.5, fontStyle: "italic", color: "rgba(250,247,242,0.6)",
+          lineHeight: 1.5, maxWidth: 260, margin: "0 auto",
+        }}>
+          Organiza tu semana en 8 pasos reales,
+          <br />sin agotarte ni empezar de cero cada lunes.
+        </div>
+      </div>
+
+      {/* 8×8×8 pills */}
+      <div style={{ position: "absolute", bottom: "25%", width: "100%", display: "flex", justifyContent: "center", gap: 6 }}>
+        {["8 Problemas", "8 Soluciones", "8 Días"].map((t, i) => (
+          <div key={i} style={{
+            padding: "5px 12px", borderRadius: 20,
+            border: `0.6px solid rgba(201,160,122,0.3)`,
+            fontFamily: "'Epilogue', sans-serif", fontSize: 7.5,
+            letterSpacing: 1.5, color: "rgba(201,160,122,0.7)", textTransform: "uppercase",
+          }}>
+            {t}
+          </div>
+        ))}
+      </div>
+
+      {/* ★ CHAIR LOGO */}
+      <div style={{
+        position: "absolute", bottom: "8%", width: "100%",
+        display: "flex", justifyContent: "center",
+      }}>
+        <ChairLogo size={38} color={GOLD} shadowOpacity={0.15} />
+      </div>
+
+      {/* Bottom brand */}
+      <div style={{
+        position: "absolute", bottom: 0, width: "100%", padding: "10px 0 14px",
+        borderTop: `0.5px solid rgba(201,160,122,0.15)`, textAlign: "center",
+      }}>
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 11, fontStyle: "italic", color: GOLD, marginBottom: 2,
+        }}>
+          el orden que cabe en tu vida.
+        </div>
+        <div style={{
+          fontFamily: "'Epilogue', sans-serif", fontSize: 7,
+          color: "rgba(250,247,242,0.3)", letterSpacing: 2,
+        }}>
+          PARA LAS QUE VIVEN EN CASAS REALES · DONNAEMOBILI.COM
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+// ═══════════════════════════════════════
+// QUERIDA LECTORA
+// ═══════════════════════════════════════
+function QueridaPage() {
+  return (
+    <div style={{ width: "100%", height: "100%", background: WARM_WHITE, position: "relative", overflow: "hidden" }}>
+      <PaperTexture opacity={0.035} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 80% 30%, rgba(201,160,122,0.08) 0%, transparent 60%)" }} />
+
+      <ChairWatermark size={50} color={TEAL} opacity={0.035} style={{ position: "absolute", top: 25, right: 22 }} />
+
+      <div style={{ width: "100%", height: 3, background: `linear-gradient(90deg, ${TEAL}, ${GOLD})` }} />
+
+      <div style={{ padding: "28px 30px 0" }}>
+        <div style={{
+          fontFamily: "'Epilogue', sans-serif", fontSize: 7, letterSpacing: 4,
+          color: TORTORA, textTransform: "uppercase", marginBottom: 20,
+        }}>
+          Carta de Paola
+        </div>
+
+        <div style={{
+          position: "absolute", top: 20, left: -5,
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 180, fontWeight: 300, color: "rgba(28,95,90,0.03)", lineHeight: 1, userSelect: "none",
+        }}>Q</div>
+
+        {/* Tagline */}
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 18, fontWeight: 500, fontStyle: "italic", color: TEAL,
+          lineHeight: 1.35, marginBottom: 6, position: "relative",
+        }}>
+          Casas para vivir,
+          <br />no para mirar.
+        </div>
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 18, fontWeight: 500, fontStyle: "italic", color: GOLD,
+          lineHeight: 1.35, marginBottom: 16,
+        }}>
+          Para las que viven en casas reales.
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 20 }}>
+          <div style={{ width: 30, height: 0.8, background: GOLD }} />
+          <div style={{ width: 3, height: 3, background: GOLD, transform: "rotate(45deg)" }} />
+        </div>
+
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 14, fontWeight: 600, color: TEAL_DARK, marginBottom: 14,
+        }}>
+          Querida lectora,
+        </div>
+
+        {[
+          "Esta guía nació en una casa real: con trabajo, familia y una semana que siempre parece demasiado corta.",
+          "La limpieza semanal no tiene que ser un proyecto. Puede ser algo que simplemente sucede, sin pensarlo demasiado.",
+          "El sistema 8×8×8 que encontrarás aquí parte de 8 problemas reales, ofrece 8 soluciones concretas y propone 8 días para aplicarlas. Sin perfección. Sin prisa.",
+          "No te pido que cambies tu casa. Solo que empieces a verla diferente.",
+        ].map((p, i) => (
+          <div key={i} style={{
+            fontFamily: "'Epilogue', sans-serif", fontSize: 9.5,
+            lineHeight: 1.75, color: "#3a4a48", marginBottom: 10, fontWeight: 300,
+          }}>{p}</div>
+        ))}
+
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 13, fontStyle: "italic", color: GOLD, marginTop: 14,
+        }}>
+          Con afecto, Paola.
+        </div>
+        <div style={{
+          fontFamily: "'Epilogue', sans-serif", fontSize: 7, letterSpacing: 2,
+          color: TORTORA, marginTop: 4,
+        }}>
+          DALLA LOMBARDIA, CON AMORE
+        </div>
+      </div>
+
+      {/* Photo Paola */}
+      <div style={{
+        position: "absolute", bottom: 20, right: 28,
+        display: "flex", flexDirection: "column", alignItems: "center", gap: 4,
+      }}>
+        <div style={{
+          width: 70, height: 70, borderRadius: "50%",
+          border: `2.5px solid ${GOLD}`,
+          overflow: "hidden",
+          boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+        }}>
+          <img src={PAOLA_PHOTO} alt="Paola" style={{
+            width: "100%", height: "100%", objectFit: "cover",
+          }} />
+        </div>
+      </div>
+
+      <div style={{
+        position: "absolute", bottom: 6, left: 30,
+        fontFamily: "'Epilogue', sans-serif", fontSize: 6, color: TORTORA,
+      }}>
+        © Paola Berrini · Donna e Mobili · donnaemobili.com — 2
+      </div>
+    </div>
+  );
+}
+
+
+// ═══════════════════════════════════════
+// INTRODUCCIÓN
+// ═══════════════════════════════════════
+function IntroPage() {
+  return (
+    <div style={{ width: "100%", height: "100%", background: WARM_WHITE, position: "relative", overflow: "hidden" }}>
+      <PaperTexture opacity={0.03} />
+
+      <ChairWatermark size={45} color={TEAL} opacity={0.03} style={{ position: "absolute", bottom: 60, right: 20 }} />
+
+      <div style={{ width: "100%", height: 3, background: `linear-gradient(90deg, ${TEAL}, ${GOLD})` }} />
+
+      <div style={{ padding: "28px 30px 0" }}>
+        <div style={{
+          fontFamily: "'Epilogue', sans-serif", fontSize: 7, letterSpacing: 4,
+          color: TORTORA, textTransform: "uppercase", marginBottom: 8,
+        }}>Introducción</div>
+
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 22, fontWeight: 600, color: TEAL, marginBottom: 4,
+        }}>
+          Introducción
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 22 }}>
+          <div style={{ width: 30, height: 0.8, background: GOLD }} />
+          <div style={{ width: 3, height: 3, background: GOLD, transform: "rotate(45deg)" }} />
+        </div>
+
+        {[
+          "A veces una casa no está desordenada. Solo está cargada.",
+          "Una habitación empieza a acumular cosas sin que te des cuenta. No porque seamos desorganizadas. Sino porque nadie nos enseñó a distribuir la limpieza de forma realista, adaptada a lo que de verdad pasa en casa.",
+          "Esta guía no te propone un sistema perfecto. Te propone uno que puedas sostener: flexible, concreto y pensado para las semanas normales, no para las ideales.",
+          "Ocho problemas. Ocho soluciones. Ocho días para integrarlo.",
+          "Una casa ordenada no se limpia de una vez. Se mantiene, poco a poco.",
+        ].map((p, i) => (
+          <div key={i} style={{
+            fontFamily: "'Epilogue', sans-serif", fontSize: 9.5,
+            lineHeight: 1.8, color: "#3a4a48", marginBottom: i === 3 ? 16 : 12, fontWeight: 300,
+            ...(i === 4 ? { fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 13, fontStyle: "italic", color: TEAL, fontWeight: 500 } : {}),
+          }}>{p}</div>
+        ))}
+      </div>
+
+      <div style={{ position: "absolute", bottom: 12, left: 28 }}>
+        <ChairLogo size={14} color={TORTORA} shadowOpacity={0} />
+      </div>
+      <div style={{
+        position: "absolute", bottom: 8, left: 52,
+        fontFamily: "'Epilogue', sans-serif", fontSize: 6, color: TORTORA,
+      }}>
+        © Paola Berrini · Donna e Mobili — 3
+      </div>
+    </div>
+  );
+}
+
+
+// ═══════════════════════════════════════
+// 8 PROBLEMAS REALES
+// ═══════════════════════════════════════
+function ProblemasListPage() {
+  const problemas = [
+    "No sé por dónde empezar cada semana.",
+    "La limpieza se acumula hasta el fin de semana.",
+    "Empiezo y me quedo a medias sin terminar.",
+    "Cada habitación parece un proyecto aparte.",
+    "No tengo un orden lógico entre tarea y tarea.",
+    "Me olvido zonas hasta que están visiblemente sucias.",
+    "Vivo en modo reactivo: limpio solo cuando ya no puedo.",
+    "La semana acaba y siento que no avancé nada.",
+  ];
+
+  return (
+    <div style={{ width: "100%", height: "100%", background: "#FFFFFF", position: "relative", overflow: "hidden" }}>
+      <PaperTexture opacity={0.02} />
+
+      {/* Header */}
+      <div style={{
+        background: TEAL, position: "relative", overflow: "hidden", height: 65,
+      }}>
+        <svg style={{ position: "absolute", right: 10, top: -20, width: 80, height: 95, opacity: 0.08 }} viewBox="0 0 80 95">
+          <Arch x={0} y={0} width={80} height={95} fill={CREAM} />
+        </svg>
+
+        <div style={{ padding: "16px 28px 0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{
+            fontFamily: "'Cormorant Garamond', Georgia, serif",
+            fontSize: 22, fontWeight: 600, color: CREAM, lineHeight: 1,
+          }}>8 Problemas Reales</div>
+          <div style={{
+            fontFamily: "'Epilogue', sans-serif", fontSize: 6.5,
+            letterSpacing: 3, color: "rgba(201,160,122,0.6)", textTransform: "uppercase",
+          }}>Serie 8×8×8</div>
+        </div>
+      </div>
+
+      <div style={{ padding: "18px 28px 0" }}>
+        {problemas.map((p, i) => (
+          <div key={i} style={{
+            display: "flex", alignItems: "flex-start", gap: 14, marginBottom: 4,
+            padding: "9px 0",
+            borderBottom: i < 7 ? `0.5px solid rgba(168,155,140,0.15)` : "none",
+          }}>
+            <div style={{
+              width: 26, height: 26, borderRadius: "50%",
+              background: "transparent",
+              border: `1.5px solid ${TEAL}`,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontFamily: "'Cormorant Garamond', Georgia, serif",
+              fontSize: 13, fontWeight: 600, color: TEAL, flexShrink: 0,
+            }}>{i + 1}</div>
+            <div style={{
+              fontFamily: "'Epilogue', sans-serif", fontSize: 10, fontWeight: 400,
+              color: TEAL_DARK, lineHeight: 1.6, paddingTop: 3,
+            }}>{p}</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ position: "absolute", bottom: 12, left: 28 }}>
+        <ChairLogo size={14} color={TORTORA} shadowOpacity={0} />
+      </div>
+      <div style={{
+        position: "absolute", bottom: 8, left: 52, right: 28,
+        display: "flex", justifyContent: "space-between",
+        borderTop: `0.5px solid rgba(168,155,140,0.15)`, paddingTop: 6,
+      }}>
+        <span style={{ fontFamily: "'Epilogue', sans-serif", fontSize: 6, color: TORTORA }}>© Paola Berrini · Donna e Mobili</span>
+        <span style={{ fontFamily: "'Epilogue', sans-serif", fontSize: 6, color: TORTORA }}>4</span>
+      </div>
+    </div>
+  );
+}
+
+
+// ═══════════════════════════════════════
+// PROBLEM PAGE TEMPLATE
+// ═══════════════════════════════════════
+function ProblemPage({ num, title, subtitle, problema, solucion, casoNombre, casoText, pageNum }) {
+  return (
+    <div style={{ width: "100%", height: "100%", background: "#FFFFFF", position: "relative", overflow: "hidden" }}>
+      <PaperTexture opacity={0.02} />
+
+      {/* Header */}
+      <div style={{
+        background: TEAL, position: "relative", overflow: "hidden", height: 70,
+      }}>
+        <svg style={{ position: "absolute", right: 10, top: -20, width: 80, height: 95, opacity: 0.08 }} viewBox="0 0 80 95">
+          <Arch x={0} y={0} width={80} height={95} fill={CREAM} />
+        </svg>
+
+        <div style={{ padding: "10px 28px 0", display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+          <div style={{
+            fontFamily: "'Cormorant Garamond', Georgia, serif",
+            fontSize: 40, fontWeight: 700, color: GOLD, lineHeight: 1,
+          }}>{num}</div>
+          <div style={{ textAlign: "right" }}>
+            <div style={{
+              fontFamily: "'Epilogue', sans-serif", fontSize: 6.5,
+              letterSpacing: 3, color: "rgba(250,247,242,0.45)", textTransform: "uppercase",
+            }}>Problema {num} de 8</div>
+            <div style={{
+              fontFamily: "'Epilogue', sans-serif", fontSize: 6.5,
+              letterSpacing: 2, color: "rgba(201,160,122,0.6)", textTransform: "uppercase", marginTop: 2,
+            }}>Serie 8×8×8</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Title */}
+      <div style={{ padding: "14px 28px 12px", borderBottom: `0.5px solid rgba(168,155,140,0.2)` }}>
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 18, fontWeight: 600, color: TEAL_DARK, lineHeight: 1.2,
+        }}>{title}</div>
+        {subtitle && <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 18, fontWeight: 600, color: TEAL_DARK, lineHeight: 1.2, fontStyle: "italic",
+        }}>{subtitle}</div>}
+      </div>
+
+      {/* Content */}
+      <div style={{ padding: "12px 28px 0", overflow: "hidden" }}>
+        {/* EL PROBLEMA */}
+        <div style={{ marginBottom: 12 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+            <div style={{ width: 16, height: 0.5, background: TEAL }} />
+            <div style={{
+              fontFamily: "'Epilogue', sans-serif", fontSize: 7, fontWeight: 600,
+              letterSpacing: 3, color: TEAL, textTransform: "uppercase",
+            }}>El problema</div>
+          </div>
+          <div style={{
+            fontFamily: "'Epilogue', sans-serif", fontSize: 8.5, lineHeight: 1.7,
+            color: "#3a4a48", fontWeight: 300, paddingLeft: 24,
+          }}>
+            {problema}
+          </div>
+        </div>
+
+        {/* LA SOLUCIÓN */}
+        <div style={{ marginBottom: 12 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+            <div style={{ width: 16, height: 0.5, background: TEAL }} />
+            <div style={{
+              fontFamily: "'Epilogue', sans-serif", fontSize: 7, fontWeight: 600,
+              letterSpacing: 3, color: TEAL, textTransform: "uppercase",
+            }}>La solución</div>
+          </div>
+          <div style={{ paddingLeft: 24 }}>
+            {solucion.map((s, i) => (
+              <div key={i} style={{
+                fontFamily: "'Epilogue', sans-serif", fontSize: 8.5,
+                lineHeight: 1.5, color: "#3a4a48", fontWeight: 300,
+                marginBottom: 3, display: "flex", gap: 8,
+              }}>
+                <span style={{ color: GOLD, fontSize: 9, marginTop: -1 }}>◆</span>
+                <span>{s}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* CASO REAL */}
+        <div style={{
+          background: `linear-gradient(145deg, ${WARM_WHITE}, rgba(201,160,122,0.06))`,
+          borderLeft: `2.5px solid ${GOLD}`, padding: "10px 14px",
+          borderRadius: "0 8px 8px 0", position: "relative",
+        }}>
+          <svg style={{ position: "absolute", top: 8, right: 12, width: 18, height: 30, opacity: 0.06 }} viewBox="0 0 18 30">
+            <Arch x={0} y={0} width={18} height={30} fill={GOLD} />
+          </svg>
+          <div style={{
+            fontFamily: "'Epilogue', sans-serif", fontSize: 6.5, fontWeight: 600,
+            letterSpacing: 2.5, color: GOLD, textTransform: "uppercase", marginBottom: 5,
+          }}>
+            Un caso real · {casoNombre}
+          </div>
+          <div style={{
+            fontFamily: "'Cormorant Garamond', Georgia, serif",
+            fontSize: 10, fontStyle: "italic", lineHeight: 1.55, color: "#4a5a58",
+          }}>
+            {casoText}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ position: "absolute", bottom: 12, left: 28 }}>
+        <ChairLogo size={14} color={TORTORA} shadowOpacity={0} />
+      </div>
+      <div style={{
+        position: "absolute", bottom: 8, left: 52, right: 28,
+        display: "flex", justifyContent: "space-between",
+        borderTop: `0.5px solid rgba(168,155,140,0.15)`, paddingTop: 6,
+      }}>
+        <span style={{ fontFamily: "'Epilogue', sans-serif", fontSize: 6, color: TORTORA }}>© Paola Berrini · Donna e Mobili</span>
+        <span style={{ fontFamily: "'Epilogue', sans-serif", fontSize: 6, color: TORTORA }}>{pageNum}</span>
+      </div>
+    </div>
+  );
+}
+
+// Problem instances
+function Problem1() {
+  return <ProblemPage
+    num="1"
+    title="No sé por dónde"
+    subtitle="empezar cada semana"
+    problema="Sin un punto de partida claro, cada semana empieza con la misma parálisis: miras la casa y todo parece urgente. El resultado es que no empiezas, o empiezas al azar y terminas agotada sin haber avanzado de verdad."
+    solucion={[
+      "Elige siempre la misma zona de inicio: cocina o entrada.",
+      "Una habitación ancla te da impulso sin necesidad de decidir nada nuevo cada lunes.",
+      "El orden empieza con un primer paso, no con un plan perfecto.",
+    ]}
+    casoNombre="Carmen"
+    casoText="«Cada lunes miraba la casa entera y se bloqueaba. Eligió empezar siempre por la cocina. Solo eso cambió todo: el impulso de una zona ordenada la arrastraba al resto.»"
+    pageNum="5"
+  />;
+}
+
+function Problem2() {
+  return <ProblemPage
+    num="2"
+    title="La limpieza se acumula"
+    subtitle="hasta el fin de semana"
+    problema="Dejar todo para el sábado convierte la limpieza en una tarea enorme que pesa durante toda la semana. El fin de semana se gasta en ponerse al día en vez de descansar, y el lunes ya empiezas desde atrás."
+    solucion={[
+      "Divide la limpieza en acciones pequeñas de 10–15 min distribuidas de lunes a viernes.",
+      "No hay que limpiar todo cada día: basta una zona por jornada.",
+      "El fin de semana queda libre para lo que importa.",
+    ]}
+    casoNombre="Valentina"
+    casoText="«Los sábados eran una maratón de limpieza que la dejaba agotada. Repartió 15 minutos entre semana y el fin de semana volvió a ser suyo.»"
+    pageNum="6"
+  />;
+}
+
+function Problem3() {
+  return <ProblemPage
+    num="3"
+    title="Empiezo y me quedo"
+    subtitle="a medias sin terminar"
+    problema="Comienzas a limpiar el baño y terminas en el armario. Saltas de tarea en tarea sin cerrar ninguna. Al final del día la casa parece más revuelta y la sensación es de haber trabajado sin resultado."
+    solucion={[
+      "Trabaja con el método: una zona, una tarea, fin.",
+      "Antes de empezar, decide qué zona limpias hoy.",
+      "Cuando termines esa zona, para. No toques otra cosa.",
+      "La completitud da más energía que la velocidad.",
+    ]}
+    casoNombre="Ana"
+    casoText="«Siempre saltaba del baño al armario y terminaba sin cerrar nada. Desde que aplica una zona, una tarea, fin, la sensación de avance es real.»"
+    pageNum="7"
+  />;
+}
+
+function Problem4() {
+  return <ProblemPage
+    num="4"
+    title="Cada habitación"
+    subtitle="parece un proyecto aparte"
+    problema="Sin un criterio común, cada habitación tiene su propio protocolo mental y eso hace que todo se sienta pesado. Lo que no está sistematizado consume más energía que el esfuerzo físico real que requiere."
+    solucion={[
+      "Aplica siempre la misma secuencia en cada habitación: despejar → superficies → suelo.",
+      "Tres pasos. Siempre.",
+      "Cuando el proceso es el mismo en todas partes, la tarea deja de pesar como una decisión nueva.",
+    ]}
+    casoNombre="Martina"
+    casoText="«Cada cuarto era un mundo aparte en su cabeza. Desde que aplica despejar → superficies → suelo en todos, limpiar dejó de ser una decisión agotadora.»"
+    pageNum="8"
+  />;
+}
+
+
+// ═══════════════════════════════════════
+// MOTIVACIONAL
+// ═══════════════════════════════════════
+function MotivacionalPage() {
+  return (
+    <div style={{
+      width: "100%", height: "100%", position: "relative", overflow: "hidden",
+      background: TEAL_DARK, display: "flex", flexDirection: "column",
+      justifyContent: "center", alignItems: "center",
+    }}>
+      <PaperTexture opacity={0.02} />
+
+      <div style={{
+        position: "absolute", inset: 0,
+        background: "radial-gradient(ellipse at 50% 50%, rgba(28,95,90,0.5) 0%, transparent 70%), radial-gradient(ellipse at 80% 80%, rgba(196,116,90,0.08) 0%, transparent 40%)",
+      }} />
+
+      <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} viewBox="0 0 380 540">
+        <Arch x={140} y={-30} width={100} height={200} fill={CREAM} opacity={0.025} />
+        <Arch x={-20} y={350} width={50} height={100} fill={GOLD} opacity={0.04} />
+        <Arch x={320} y={380} width={40} height={80} fill={GOLD} opacity={0.03} />
+      </svg>
+
+      <div style={{ textAlign: "center", position: "relative", zIndex: 1, padding: "0 36px" }}>
+        <div style={{
+          fontFamily: "'Epilogue', sans-serif", fontSize: 7, letterSpacing: 5,
+          color: "rgba(201,160,122,0.4)", textTransform: "uppercase", marginBottom: 36,
+        }}>
+          Serie 8×8×8 · Donna e Mobili
+        </div>
+
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 32, fontWeight: 400, fontStyle: "italic", color: CREAM, lineHeight: 1.2, marginBottom: 6,
+        }}>Una acción</div>
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 32, fontWeight: 400, fontStyle: "italic", color: GOLD, lineHeight: 1.2, marginBottom: 6,
+        }}>por día,</div>
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 32, fontWeight: 400, fontStyle: "italic", color: CREAM, lineHeight: 1.2,
+        }}>sin acumular.</div>
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, margin: "28px 0" }}>
+          <div style={{ width: 30, height: 0.5, background: `linear-gradient(90deg, transparent, ${GOLD})` }} />
+          <div style={{ width: 4, height: 4, background: GOLD, transform: "rotate(45deg)" }} />
+          <div style={{ width: 30, height: 0.5, background: `linear-gradient(90deg, ${GOLD}, transparent)` }} />
+        </div>
+
+        <div style={{
+          fontFamily: "'Epilogue', sans-serif", fontSize: 9.5,
+          color: "rgba(250,247,242,0.4)", lineHeight: 1.9, fontWeight: 300,
+        }}>
+          Sin saltarse días. Empieza cuando quieras.
+          <br />Una semana, un paso. Ya es suficiente.
+        </div>
+
+        <div style={{ margin: "32px auto 0", display: "flex", justifyContent: "center" }}>
+          <ChairLogo size={48} color={GOLD} shadowOpacity={0.2} />
+        </div>
+
+        <div style={{
+          fontFamily: "'Epilogue', sans-serif", fontSize: 7, letterSpacing: 2,
+          color: "rgba(250,247,242,0.2)", marginTop: 12,
+        }}>
+          BERGAMO · ITALIA
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+// ═══════════════════════════════════════
+// PLAN 8 DÍAS
+// ═══════════════════════════════════════
+function PlanPage() {
+  const plan = [
+    { n: "1", title: "Elige tu zona de inicio", desc: "Escríbela y comprométete", time: "5 min" },
+    { n: "2", title: "Limpia cocina", desc: "Superficies, electrodomésticos, suelo", time: "20 min" },
+    { n: "3", title: "Limpia baño completo", desc: "Arriba → abajo → suelo", time: "15 min" },
+    { n: "4", title: "Zonas de paso", desc: "Aspirador o escoba", time: "15 min" },
+    { n: "5", title: "Friega suelos", desc: "Cocina y baño", time: "15 min" },
+    { n: "6", title: "Zona olvidada", desc: "Nevera, microondas, rodapiés…", time: "10 min" },
+    { n: "7", title: "Dormitorio y salón", desc: "Despejar y superficies", time: "20 min" },
+    { n: "8", title: "Revisión", desc: "Marca el checklist. Ajusta si necesitas.", time: "5 min" },
+  ];
+
+  return (
+    <div style={{ width: "100%", height: "100%", background: WARM_WHITE, position: "relative", overflow: "hidden" }}>
+      <PaperTexture opacity={0.03} />
+
+      <ChairWatermark size={50} color={TEAL} opacity={0.03} style={{ position: "absolute", bottom: 30, left: 18 }} />
+
+      <div style={{ width: "100%", height: 3, background: `linear-gradient(90deg, ${TEAL}, ${GOLD})` }} />
+
+      <div style={{ padding: "20px 28px 0" }}>
+        <div style={{
+          fontFamily: "'Epilogue', sans-serif", fontSize: 7, letterSpacing: 4,
+          color: TORTORA, textTransform: "uppercase", marginBottom: 6,
+        }}>Tu plan personal</div>
+
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 22, fontWeight: 600, color: TEAL, marginBottom: 4,
+        }}>
+          Plan de 8 Días
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
+          <div style={{ width: 30, height: 0.8, background: GOLD }} />
+          <div style={{ width: 3, height: 3, background: GOLD, transform: "rotate(45deg)" }} />
+        </div>
+
+        {plan.map((item, i) => (
+          <div key={i} style={{
+            display: "flex", alignItems: "center", gap: 12, marginBottom: 1,
+            padding: "6px 0",
+            borderBottom: i < 7 ? `0.5px solid rgba(168,155,140,0.15)` : "none",
+          }}>
+            <div style={{
+              width: 24, height: 24, borderRadius: "50%",
+              background: i === 6 ? TEAL : "transparent",
+              border: `1px solid ${i === 6 ? TEAL : "rgba(28,95,90,0.2)"}`,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontFamily: "'Cormorant Garamond', Georgia, serif",
+              fontSize: 12, fontWeight: 600,
+              color: i === 6 ? CREAM : TEAL, flexShrink: 0,
+            }}>{item.n}</div>
+
+            <div style={{ flex: 1 }}>
+              <div style={{
+                fontFamily: "'Epilogue', sans-serif", fontSize: 9.5, fontWeight: 500, color: TEAL_DARK,
+              }}>{item.title}</div>
+              <div style={{
+                fontFamily: "'Epilogue', sans-serif", fontSize: 8, fontWeight: 300, color: TORTORA,
+              }}>{item.desc}</div>
+            </div>
+
+            <div style={{
+              fontFamily: "'Cormorant Garamond', Georgia, serif",
+              fontSize: 11, fontStyle: "italic", color: GOLD, flexShrink: 0,
+            }}>{item.time}</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{
+        position: "absolute", bottom: 20, left: 28, right: 28,
+        padding: "10px 14px", background: `rgba(28,95,90,0.04)`, borderRadius: 6,
+      }}>
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 10, fontStyle: "italic", color: TEAL, textAlign: "center",
+        }}>
+          El día 7 es tu primera semana completa.
+          <br />El día 8 es para ajustar, no para juzgar.
+        </div>
+      </div>
+
+      <div style={{
+        position: "absolute", bottom: 6, left: 28,
+        fontFamily: "'Epilogue', sans-serif", fontSize: 6, color: TORTORA,
+      }}>
+        © Paola Berrini · Donna e Mobili · donnaemobili.com — 14
+      </div>
+    </div>
+  );
+}
+
+
+// ═══════════════════════════════════════
+// CHECKLIST
+// ═══════════════════════════════════════
+function ChecklistPage() {
+  const items = [
+    "Elegí mi zona de inicio y la escribí.",
+    "Limpié la cocina completa (superficies + suelo).",
+    "Limpié el baño con la secuencia correcta.",
+    "Pasé aspirador o escoba por las zonas de paso.",
+    "Friegué los suelos de cocina y baño.",
+    "Atendí al menos una zona olvidada.",
+    "Repasé dormitorio y salón.",
+    "Usé la secuencia arriba → abajo en cada habitación.",
+    "Hice al menos una acción preventiva de 5 min.",
+    "Revisé y marqué el checklist al finalizar la semana.",
+  ];
+
+  return (
+    <div style={{ width: "100%", height: "100%", background: WARM_WHITE, position: "relative", overflow: "hidden" }}>
+      <PaperTexture opacity={0.03} />
+
+      <div style={{ width: "100%", height: 3, background: `linear-gradient(90deg, ${TEAL}, ${GOLD})` }} />
+
+      <div style={{ padding: "24px 28px 0" }}>
+        <div style={{
+          fontFamily: "'Epilogue', sans-serif", fontSize: 7, letterSpacing: 4,
+          color: TORTORA, textTransform: "uppercase", marginBottom: 6,
+        }}>Tu progreso</div>
+
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 22, fontWeight: 600, color: TEAL, marginBottom: 4,
+        }}>
+          Checklist Semanal
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 20 }}>
+          <div style={{ width: 30, height: 0.8, background: GOLD }} />
+          <div style={{ width: 3, height: 3, background: GOLD, transform: "rotate(45deg)" }} />
+        </div>
+
+        {items.map((item, i) => (
+          <div key={i} style={{
+            display: "flex", alignItems: "center", gap: 12, marginBottom: 2,
+            padding: "7px 0",
+            borderBottom: i < 9 ? `0.5px solid rgba(168,155,140,0.12)` : "none",
+          }}>
+            <div style={{
+              width: 18, height: 18, borderRadius: 4,
+              border: `1.5px solid ${TEAL}`,
+              flexShrink: 0,
+              display: "flex", alignItems: "center", justifyContent: "center",
+            }}>
+              {i < 3 && <div style={{ color: GOLD, fontSize: 11, fontWeight: 700, marginTop: -1 }}>✓</div>}
+            </div>
+            <div style={{
+              fontFamily: "'Epilogue', sans-serif", fontSize: 9, fontWeight: 300,
+              color: i < 3 ? TORTORA : TEAL_DARK, lineHeight: 1.4,
+              textDecoration: i < 3 ? "line-through" : "none",
+            }}>{item}</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ position: "absolute", bottom: 12, left: 28 }}>
+        <ChairLogo size={14} color={TORTORA} shadowOpacity={0} />
+      </div>
+      <div style={{
+        position: "absolute", bottom: 8, left: 52,
+        fontFamily: "'Epilogue', sans-serif", fontSize: 6, color: TORTORA,
+      }}>
+        © Paola Berrini · Donna e Mobili — 16
+      </div>
+    </div>
+  );
+}
+
+
+// ═══════════════════════════════════════
+// CONTRA-PORTADA
+// ═══════════════════════════════════════
+function ContraPage() {
+  return (
+    <div style={{ width: "100%", height: "100%", position: "relative", overflow: "hidden", background: TEAL_DARK }}>
+      <PaperTexture opacity={0.025} />
+
+      <div style={{
+        position: "absolute", inset: 0,
+        background: "radial-gradient(ellipse at 70% 75%, rgba(196,116,90,0.1) 0%, transparent 50%)",
+      }} />
+
+      {/* Cream triangle */}
+      <svg style={{ position: "absolute", bottom: 0, right: 0, width: "100%", height: "100%" }} viewBox="0 0 380 540">
+        <polygon points="380,540 380,0 145,0" fill={CREAM} opacity={0.08} />
+      </svg>
+
+      {/* Arch */}
+      <svg style={{ position: "absolute", top: 30, left: "50%", transform: "translateX(-50%)", width: 100, height: 180, opacity: 0.04 }} viewBox="0 0 100 180">
+        <Arch x={0} y={0} width={100} height={180} fill={CREAM} />
+      </svg>
+
+      {/* Content */}
+      <div style={{
+        position: "absolute", top: "15%", width: "100%", textAlign: "center", padding: "0 30px",
+      }}>
+        <div style={{
+          fontFamily: "'Epilogue', sans-serif", fontSize: 8, letterSpacing: 4,
+          color: "rgba(201,160,122,0.5)", textTransform: "uppercase", marginBottom: 16,
+        }}>
+          N.° 3 · Una guía práctica para hogares reales
+        </div>
+
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 42, fontWeight: 600, color: CREAM, lineHeight: 0.95, marginBottom: 4,
+        }}>
+          Planificador
+        </div>
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 42, fontWeight: 600, color: CREAM, lineHeight: 0.95, marginBottom: 4,
+        }}>
+          de Limpieza
+        </div>
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 42, fontWeight: 600, color: CREAM, lineHeight: 0.95,
+        }}>
+          Semanal
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, margin: "24px 0" }}>
+          <div style={{ width: 40, height: 0.6, background: `linear-gradient(90deg, transparent, ${GOLD})` }} />
+          <div style={{ width: 4, height: 4, background: GOLD, transform: "rotate(45deg)" }} />
+          <div style={{ width: 40, height: 0.6, background: `linear-gradient(90deg, ${GOLD}, transparent)` }} />
+        </div>
+
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 16, fontWeight: 700, fontStyle: "italic", color: GOLD,
+          lineHeight: 1.3,
+        }}>
+          ERAN PROBLEMAS,
+          <br />AHORA SOLUCIONES
+        </div>
+      </div>
+
+      {/* Chair logo hero */}
+      <div style={{
+        position: "absolute", bottom: "18%", width: "100%",
+        display: "flex", justifyContent: "center",
+      }}>
+        <ChairLogo size={44} color={GOLD} shadowOpacity={0.15} />
+      </div>
+
+      {/* Bottom brand box */}
+      <div style={{
+        position: "absolute", bottom: 0, width: "100%", padding: "14px 0 16px",
+        borderTop: `0.5px solid rgba(201,160,122,0.15)`, textAlign: "center",
+      }}>
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 11, fontStyle: "italic", color: GOLD, marginBottom: 2,
+        }}>
+          el orden que cabe en tu vida.
+        </div>
+        <div style={{
+          fontFamily: "'Epilogue', sans-serif", fontSize: 7,
+          color: "rgba(250,247,242,0.3)", letterSpacing: 2,
+        }}>
+          PARA LAS QUE VIVEN EN CASAS REALES · DONNAEMOBILI.COM
+        </div>
+        <div style={{
+          fontFamily: "'Epilogue', sans-serif", fontSize: 6,
+          color: "rgba(250,247,242,0.15)", letterSpacing: 1, marginTop: 6,
+        }}>
+          © Paola Berrini · Donna e Mobili · donnaemobili.com
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+const PAGE_COMPONENTS = [
+  CoverPage, QueridaPage, IntroPage, ProblemasListPage,
+  Problem1, Problem2, Problem3, Problem4,
+  MotivacionalPage, PlanPage, ChecklistPage, ContraPage,
+];
+
+function PDFMockupV3() {
+  const [current, setCurrent] = useState(0);
+
+  return (
+    <div style={{
+      minHeight: "100vh", background: "#111",
+      display: "flex", flexDirection: "column", alignItems: "center",
+      padding: "16px 12px",
+    }}>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Epilogue:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400&display=swap"
+        rel="stylesheet"
+      />
+
+      <div style={{ textAlign: "center", marginBottom: 14 }}>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 6 }}>
+          <ChairLogo size={22} color={GOLD} shadowOpacity={0} />
+        </div>
+        <div style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 14, color: GOLD, fontStyle: "italic", marginBottom: 2,
+        }}>
+          PDF N.° 3 — Planificador de Limpieza Semanal
+        </div>
+        <div style={{
+          fontFamily: "'Epilogue', sans-serif", fontSize: 7,
+          color: "rgba(255,255,255,0.25)", letterSpacing: 3,
+        }}>
+          CONCEPT V3 · CHAIR LOGO · DONNA E MOBILI
+        </div>
+      </div>
+
+      {/* Tab navigation — scrollable */}
+      <div style={{
+        display: "flex", gap: 3, marginBottom: 14, flexWrap: "wrap", justifyContent: "center",
+        maxWidth: 400,
+      }}>
+        {pages.map((name, i) => (
+          <button key={i} onClick={() => setCurrent(i)} style={{
+            padding: "4px 10px", border: "none", borderRadius: 20,
+            background: current === i ? GOLD : "rgba(255,255,255,0.06)",
+            color: current === i ? TEAL_DARK : "rgba(255,255,255,0.4)",
+            fontSize: 7, fontWeight: 500, letterSpacing: 0.8, cursor: "pointer",
+            fontFamily: "'Epilogue', sans-serif", transition: "all 0.25s",
+          }}>
+            {name}
+          </button>
+        ))}
+      </div>
+
+      <div style={{
+        width: 380, height: 540, borderRadius: 3, overflow: "hidden",
+        boxShadow: "0 25px 80px rgba(0,0,0,0.6), 0 0 0 0.5px rgba(255,255,255,0.04)",
+        position: "relative",
+      }}>
+        {PAGE_COMPONENTS.map((Comp, i) => (
+          <div key={i} style={{
+            position: "absolute", inset: 0,
+            opacity: current === i ? 1 : 0,
+            transition: "opacity 0.5s ease",
+            pointerEvents: current === i ? "auto" : "none",
+          }}>
+            <Comp />
+          </div>
+        ))}
+      </div>
+
+      <div style={{ display: "flex", gap: 16, marginTop: 14, alignItems: "center" }}>
+        <button onClick={() => setCurrent(p => Math.max(0, p - 1))} disabled={current === 0}
+          style={{
+            width: 34, height: 34, borderRadius: "50%",
+            border: `0.5px solid rgba(255,255,255,0.1)`, background: "transparent",
+            color: current === 0 ? "rgba(255,255,255,0.1)" : GOLD,
+            fontSize: 14, cursor: current === 0 ? "default" : "pointer",
+            display: "flex", alignItems: "center", justifyContent: "center",
+          }}>←</button>
+        <span style={{ color: "rgba(255,255,255,0.2)", fontSize: 10, fontFamily: "'Epilogue', sans-serif" }}>
+          {current + 1} / {pages.length}
+        </span>
+        <button onClick={() => setCurrent(p => Math.min(pages.length - 1, p + 1))} disabled={current === pages.length - 1}
+          style={{
+            width: 34, height: 34, borderRadius: "50%",
+            border: `0.5px solid rgba(255,255,255,0.1)`, background: "transparent",
+            color: current === pages.length - 1 ? "rgba(255,255,255,0.1)" : GOLD,
+            fontSize: 14, cursor: current === pages.length - 1 ? "default" : "pointer",
+            display: "flex", alignItems: "center", justifyContent: "center",
+          }}>→</button>
+      </div>
+
+      {/* Design notes */}
+      <div style={{
+        marginTop: 16, maxWidth: 380, padding: "12px 16px",
+        background: "rgba(255,255,255,0.03)", borderRadius: 8,
+        border: "0.5px solid rgba(255,255,255,0.05)",
+      }}>
+        <div style={{ fontSize: 7, letterSpacing: 2, color: GOLD, textTransform: "uppercase", marginBottom: 6 }}>
+          Note di design — PDF N.° 3
+        </div>
+        <div style={{ fontSize: 9, lineHeight: 1.6, color: "rgba(255,255,255,0.4)", fontFamily: "'Epilogue', sans-serif" }}>
+          {current === 0 && "Cover con il titolo \"Limpieza Semanal\" in Cormorant Garamond. Logo sedia-8 in gold come hero. Stessi elementi grafici della V3: archi, pills 8×8×8, brand footer."}
+          {current === 1 && "Querida Lectora con il testo originale del PDF#3. Placeholder foto Paola. Tagline: \"Casas para vivir, no para mirar.\" Big Q decorativo e chair watermark."}
+          {current === 2 && "Introduzione con i 5 blocchi testuali del PDF#3. L'ultima frase diventa highlight tipografico in Cormorant italico teal."}
+          {current === 3 && "Lista degli 8 problemi in formato numerato con cerchi teal. Header teal con arco decorativo. Layout pulito, spaziatura generosa."}
+          {current >= 4 && current <= 7 && `Problema ${current - 3}: struttura identica alla V3 — header teal con numero gold, EL PROBLEMA in prosa, LA SOLUCIÓN con diamond bullets, CASO REAL in box con bordo gold e arco decorativo.`}
+          {current === 8 && "Motivazionale identica alla V3: sfondo teal dark, archi decorativi, testo in Cormorant italic alternato cream/gold, logo sedia hero, \"BERGAMO · ITALIA.\""}
+          {current === 9 && "Plan de 8 Días con i dati originali del PDF#3. Giorno 7 evidenziato (cerchio pieno teal). Note bottom con messaggio di chiusura."}
+          {current === 10 && "Checklist settimanale con 10 item. I primi 3 marcati con ✓ gold e barrato per mostrare l'interazione. Checkbox squadrate con bordo teal."}
+          {current === 11 && "Contra-portada con triangolo cream, titolo grande, \"ERAN PROBLEMAS, AHORA SOLUCIONES\" in gold italic, logo sedia hero, brand footer."}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<PDFMockupV3 />);
+  </script>
+</body>
+</html>
